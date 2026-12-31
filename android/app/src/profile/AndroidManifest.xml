@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- INTERNET permission is required in profile builds for Flutter DevTools. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
