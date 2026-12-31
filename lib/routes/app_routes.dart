@@ -11,5 +11,6 @@ abstract final class AppRoutes {
   static const String actionPlan = '/action-plan';
   static const String learningCenter = '/learning-center';
   static const String scenarios = '/scenarios';
+  static const String quiz = '/quiz';
   static const String settings = '/settings';
 }

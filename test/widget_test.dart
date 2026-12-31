@@ -392,4 +392,22 @@ void main() {
     expect(find.text('Safe Action'), findsOneWidget);
     expect(find.text('1/5 safe'), findsOneWidget);
   });
+
+  testWidgets('Cybersecurity Quiz opens from dashboard with 50-question bank',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Cybersecurity Quiz (50 Qs)'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Cybersecurity Quiz (50 Qs)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('50-QUESTION BANK'), findsOneWidget);
+    expect(find.text('Quick 10'), findsOneWidget);
+    expect(find.text('Full 50 Challenge'), findsOneWidget);
+  });
 }
