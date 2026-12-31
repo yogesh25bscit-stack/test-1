@@ -10,6 +10,7 @@ import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
 import 'presentation/screens/history_screen.dart';
 import 'presentation/screens/settings_screen.dart';
+import 'presentation/screens/splash_screen.dart';
 import 'routes/app_routes.dart';
 
 class BreachlyApp extends StatefulWidget {
@@ -55,10 +56,14 @@ class _BreachlyAppState extends State<BreachlyApp> {
           darkTheme: AppTheme.dark,
           themeMode: _controller.themeMode,
           routes: {
+            AppRoutes.splash: (_) => SplashScreen(
+                  nextPageBuilder: (_) =>
+                      _BreachlyShell(controller: _controller),
+                ),
             AppRoutes.home: (_) => _BreachlyShell(controller: _controller),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
-          initialRoute: AppRoutes.home,
+          initialRoute: AppRoutes.splash,
         );
       },
     );
