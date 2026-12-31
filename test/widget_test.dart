@@ -303,4 +303,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('13%'), findsOneWidget);
   });
+
+  testWidgets('Risk Assessment opens from dashboard and displays scale',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Risk Assessment'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Risk Assessment'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('How exposed are your habits?'), findsOneWidget);
+    expect(find.text('Transparent Scoring Scale'), findsOneWidget);
+    expect(find.text('Low: 0–24%'), findsOneWidget);
+    expect(find.text('Critical: 75–100%'), findsOneWidget);
+  });
 }

@@ -16,6 +16,7 @@ import 'presentation/screens/legal_awareness_screen.dart';
 import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/screens/response_checklist_screen.dart';
 import 'presentation/screens/response_guide_screen.dart';
+import 'presentation/screens/risk_assessment_screen.dart';
 import 'presentation/screens/settings_screen.dart';
 import 'presentation/screens/splash_screen.dart';
 import 'routes/app_routes.dart';
@@ -106,6 +107,12 @@ class _BreachlyAppState extends State<BreachlyApp> {
                 ),
             AppRoutes.responseChecklist: (_) => ResponseChecklistScreen(
                   controller: _checklistController,
+                ),
+            AppRoutes.riskAssessment: (context) => RiskAssessmentScreen(
+                  onOpenResponseGuide: () => Navigator.of(context)
+                      .pushReplacementNamed(AppRoutes.responseGuide),
+                  onOpenChecklist: () => Navigator.of(context)
+                      .pushReplacementNamed(AppRoutes.responseChecklist),
                 ),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
