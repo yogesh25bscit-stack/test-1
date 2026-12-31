@@ -151,6 +151,59 @@ class GuideScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 10),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.legalAwareness),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: isLight
+                              ? AppColors.lightBlueSoft
+                              : AppColors.navySoft.withAlpha(150),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.balance_rounded,
+                          color: isLight ? AppColors.navy : AppColors.lightBlue,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Legal Awareness (India)',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              'DPDP Act 2023, privacy rights & official references',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: isLight
+                            ? AppColors.lightBlueDeep
+                            : AppColors.lightBlue,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 20),
             const SectionHeader(
               title: 'Action Checklist',

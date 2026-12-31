@@ -235,4 +235,29 @@ void main() {
     expect(find.text('What to do right away'), findsOneWidget);
     expect(find.text('Check My Email Exposure'), findsOneWidget);
   });
+
+  testWidgets('Legal Awareness opens from dashboard and filters sections',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Legal Awareness (India)'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Legal Awareness (India)'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Know your data rights under Indian law'),
+      findsOneWidget,
+    );
+    expect(find.text('Cyber Fraud Helpline: 1930'), findsOneWidget);
+
+    await tester.tap(find.text('Privacy Rights'));
+    await tester.pumpAndSettle();
+    expect(find.text('Right to Access Your Information'), findsOneWidget);
+    expect(find.text('Right to Correction & Erasure'), findsOneWidget);
+  });
 }

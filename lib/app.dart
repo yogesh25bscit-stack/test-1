@@ -11,6 +11,7 @@ import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
 import 'presentation/screens/history_screen.dart';
+import 'presentation/screens/legal_awareness_screen.dart';
 import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/screens/settings_screen.dart';
 import 'presentation/screens/splash_screen.dart';
@@ -90,6 +91,7 @@ class _BreachlyAppState extends State<BreachlyApp> {
                     Navigator.of(context).pop();
                   },
                 ),
+            AppRoutes.legalAwareness: (_) => const LegalAwarenessScreen(),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
           initialRoute: AppRoutes.splash,
