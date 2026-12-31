@@ -9,5 +9,6 @@ abstract final class AppRoutes {
   static const String responseChecklist = '/response-checklist';
   static const String riskAssessment = '/risk-assessment';
   static const String actionPlan = '/action-plan';
+  static const String learningCenter = '/learning-center';
   static const String settings = '/settings';
 }

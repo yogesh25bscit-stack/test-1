@@ -13,6 +13,7 @@ import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
 import 'presentation/screens/history_screen.dart';
+import 'presentation/screens/learning_center_screen.dart';
 import 'presentation/screens/legal_awareness_screen.dart';
 import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/screens/response_checklist_screen.dart';
@@ -126,6 +127,7 @@ class _BreachlyAppState extends State<BreachlyApp> {
                   onOpenAssessment: () => Navigator.of(context)
                       .pushNamed(AppRoutes.riskAssessment),
                 ),
+            AppRoutes.learningCenter: (_) => const LearningCenterScreen(),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
           initialRoute: AppRoutes.splash,

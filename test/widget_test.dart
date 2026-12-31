@@ -344,4 +344,25 @@ void main() {
 
     expect(find.text('Added to Checklist'), findsOneWidget);
   });
+
+  testWidgets('Learning Center opens and marks a module as read',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Learning Center'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Learning Center'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Stay safe everywhere online'), findsOneWidget);
+    expect(find.text('0/5'), findsOneWidget);
+
+    await tester.tap(find.text('Mark as read'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/5'), findsOneWidget);
+  });
 }
