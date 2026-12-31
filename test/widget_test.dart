@@ -184,4 +184,29 @@ void main() {
     expect(find.text('2 breach matches found'), findsOneWidget);
     expect(find.byIcon(Icons.gpp_maybe_outlined), findsWidgets);
   });
+
+  testWidgets('Data Breach Awareness opens from dashboard and filters topics',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Data Breach Awareness'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Data Breach Awareness'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Understand data breaches in plain English'),
+      findsOneWidget,
+    );
+    expect(find.text('Real-Life Example'), findsOneWidget);
+
+    await tester.tap(find.text('Causes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Common Causes'), findsOneWidget);
+    expect(find.text('Weak or reused passwords'), findsOneWidget);
+  });
 }

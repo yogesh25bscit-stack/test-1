@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/responsive.dart';
+import '../../routes/app_routes.dart';
 import '../controllers/breachly_controller.dart';
 import '../widgets/section_header.dart';
 
@@ -94,7 +95,63 @@ class GuideScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 14),
+            Card(
+              color: isLight
+                  ? AppColors.lightBlueSoft
+                  : AppColors.darkSurfaceElevated,
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.awareness),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: isLight
+                              ? AppColors.navy
+                              : AppColors.lightBlue.withAlpha(42),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.school_outlined,
+                          color: isLight
+                              ? AppColors.white
+                              : AppColors.lightBlue,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Learn: Data Breach Awareness',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              'Plain-language guide on causes, effects & prevention',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: isLight ? AppColors.navy : AppColors.lightBlue,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
             const SectionHeader(
               title: 'Action Checklist',
               subtitle: 'Tap each step once you have completed it',

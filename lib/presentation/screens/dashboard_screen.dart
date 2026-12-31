@@ -313,6 +313,68 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onHistory: () => controller.setTab(2),
                 onGuide: () => controller.setTab(3),
               ),
+              const SizedBox(height: 12),
+              Card(
+                color: isLight
+                    ? AppColors.navy
+                    : AppColors.darkSurfaceElevated,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.awareness),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: AppColors.lightBlue.withAlpha(46),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(
+                              color: AppColors.lightBlue.withAlpha(110),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.school_outlined,
+                            color: AppColors.lightBlue,
+                            size: 22,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Data Breach Awareness',
+                                style: TextStyle(
+                                  color: AppColors.white,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                'Causes, effects, examples & quick quiz',
+                                style: TextStyle(
+                                  color: AppColors.lightBlueSoft.withAlpha(220),
+                                  fontSize: 12.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_rounded,
+                          color: AppColors.lightBlue,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 24),
             ],
 

@@ -5,6 +5,7 @@ import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/responsive.dart';
 import 'presentation/controllers/breachly_controller.dart';
+import 'presentation/screens/awareness_screen.dart';
 import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
@@ -72,6 +73,16 @@ class _BreachlyAppState extends State<BreachlyApp> {
                       _BreachlyShell(controller: _controller),
                 ),
             AppRoutes.home: (_) => _BreachlyShell(controller: _controller),
+            AppRoutes.awareness: (context) => AwarenessScreen(
+                  onOpenCheck: () {
+                    _controller.setTab(1);
+                    Navigator.of(context).pop();
+                  },
+                  onOpenGuide: () {
+                    _controller.setTab(3);
+                    Navigator.of(context).pop();
+                  },
+                ),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
           initialRoute: AppRoutes.splash,
