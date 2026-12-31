@@ -99,7 +99,49 @@ void main() {
     expect(find.text('Security Readiness'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
-    expect(find.text('Quick Actions'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Explore Features'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Explore Features'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Recent Activities'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Recent Activities'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Cybersecurity Tips'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Cybersecurity Tips'), findsOneWidget);
+  });
+
+  testWidgets('Dashboard search filters content and launches email lookup',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.enterText(
+      find.byType(TextField).first,
+      'alex.demo@example.com',
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Run breach lookup for "alex.demo@example.com"'),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.text('Run breach lookup for "alex.demo@example.com"'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Security Check'), findsOneWidget);
+    expect(find.text('2 breach matches found'), findsOneWidget);
   });
 
   testWidgets('BREACHLY switches to NavigationRail on tablet width',

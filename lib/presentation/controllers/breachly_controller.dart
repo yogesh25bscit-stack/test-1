@@ -115,6 +115,14 @@ class BreachlyController extends ChangeNotifier {
     return item;
   }
 
+  /// Runs a breach check and switches straight to the Check tab.
+  CheckHistoryItem runCheckAndNavigate(String rawTarget) {
+    final item = runBreachCheck(rawTarget);
+    _selectedTab = 1;
+    notifyListeners();
+    return item;
+  }
+
   void clearLastResult() {
     _lastResult = null;
     notifyListeners();
