@@ -365,4 +365,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1/5'), findsOneWidget);
   });
+
+  testWidgets('Real-World Scenarios evaluates choices with explanations',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Real-World Scenarios'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Real-World Scenarios'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What would you do?'), findsOneWidget);
+    expect(find.text('Urgent Bank KYC SMS'), findsOneWidget);
+
+    await tester.tap(
+      find.text(
+        'Ignore the link and check directly inside your official bank app',
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Safe Action'), findsOneWidget);
+    expect(find.text('1/5 safe'), findsOneWidget);
+  });
 }
