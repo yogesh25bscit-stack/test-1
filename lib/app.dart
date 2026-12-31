@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 import 'core/utils/responsive.dart';
 import 'presentation/controllers/breachly_controller.dart';
 import 'presentation/controllers/checklist_controller.dart';
+import 'presentation/screens/action_plan_screen.dart';
 import 'presentation/screens/awareness_screen.dart';
 import 'presentation/screens/breach_types_screen.dart';
 import 'presentation/screens/check_screen.dart';
@@ -109,10 +110,21 @@ class _BreachlyAppState extends State<BreachlyApp> {
                   controller: _checklistController,
                 ),
             AppRoutes.riskAssessment: (context) => RiskAssessmentScreen(
+                  onEvaluated: _controller.setLastRiskEvaluation,
+                  onOpenActionPlan: () => Navigator.of(context)
+                      .pushNamed(AppRoutes.actionPlan),
                   onOpenResponseGuide: () => Navigator.of(context)
                       .pushReplacementNamed(AppRoutes.responseGuide),
                   onOpenChecklist: () => Navigator.of(context)
                       .pushReplacementNamed(AppRoutes.responseChecklist),
+                ),
+            AppRoutes.actionPlan: (context) => ActionPlanScreen(
+                  evaluation: _controller.lastRiskEvaluation,
+                  checklistController: _checklistController,
+                  onOpenChecklist: () => Navigator.of(context)
+                      .pushNamed(AppRoutes.responseChecklist),
+                  onOpenAssessment: () => Navigator.of(context)
+                      .pushNamed(AppRoutes.riskAssessment),
                 ),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },

@@ -322,4 +322,26 @@ void main() {
     expect(find.text('Low: 0–24%'), findsOneWidget);
     expect(find.text('Critical: 75–100%'), findsOneWidget);
   });
+
+  testWidgets('Action Plan opens from dashboard and adds item to checklist',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Personalized Action Plan'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Personalized Action Plan'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Prioritized Actions'), findsOneWidget);
+    expect(find.text('Add to Checklist'), findsWidgets);
+
+    await tester.tap(find.text('Add to Checklist').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Added to Checklist'), findsOneWidget);
+  });
 }

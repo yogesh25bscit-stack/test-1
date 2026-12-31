@@ -4,6 +4,7 @@ import '../../core/utils/validators.dart';
 import '../../data/models/breach_record.dart';
 import '../../data/models/check_history_item.dart';
 import '../../data/models/password_analysis.dart';
+import '../../data/models/risk_assessment.dart';
 import '../../data/models/security_tip.dart';
 import '../../data/repositories/breach_repository.dart';
 
@@ -42,6 +43,7 @@ class BreachlyController extends ChangeNotifier {
   final Set<String> _completedChecklistIds = {};
   CheckHistoryItem? _lastResult;
   PasswordAnalysis? _lastPasswordAnalysis;
+  RiskEvaluation? _lastRiskEvaluation;
   int _nextId = 1;
 
   ThemeMode get themeMode => _themeMode;
@@ -54,6 +56,7 @@ class BreachlyController extends ChangeNotifier {
       Set.unmodifiable(_completedChecklistIds);
   CheckHistoryItem? get lastResult => _lastResult;
   PasswordAnalysis? get lastPasswordAnalysis => _lastPasswordAnalysis;
+  RiskEvaluation? get lastRiskEvaluation => _lastRiskEvaluation;
 
   int get checklistTotal =>
       _tips.where((tip) => tip.isChecklistItem).length;
@@ -96,6 +99,11 @@ class BreachlyController extends ChangeNotifier {
 
   void resetOnboarding() {
     _hasSeenOnboarding = false;
+    notifyListeners();
+  }
+
+  void setLastRiskEvaluation(RiskEvaluation evaluation) {
+    _lastRiskEvaluation = evaluation;
     notifyListeners();
   }
 

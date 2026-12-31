@@ -13,10 +13,14 @@ class RiskAssessmentScreen extends StatefulWidget {
     super.key,
     required this.onOpenResponseGuide,
     required this.onOpenChecklist,
+    this.onEvaluated,
+    this.onOpenActionPlan,
   });
 
   final VoidCallback onOpenResponseGuide;
   final VoidCallback onOpenChecklist;
+  final ValueChanged<RiskEvaluation>? onEvaluated;
+  final VoidCallback? onOpenActionPlan;
 
   @override
   State<RiskAssessmentScreen> createState() => _RiskAssessmentScreenState();
@@ -54,8 +58,10 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
   }
 
   void _evaluate() {
+    final result = _service.evaluate(_answers);
+    widget.onEvaluated?.call(result);
     setState(() {
-      _evaluation = _service.evaluate(_answers);
+      _evaluation = result;
     });
   }
 
@@ -182,6 +188,7 @@ class _RiskAssessmentScreenState extends State<RiskAssessmentScreen> {
                 icon: _iconForLevel(_evaluation!.level),
                 isLight: isLight,
                 onRetake: _retake,
+                onOpenActionPlan: widget.onOpenActionPlan,
                 onOpenResponseGuide: widget.onOpenResponseGuide,
                 onOpenChecklist: widget.onOpenChecklist,
               ),
@@ -418,6 +425,7 @@ class _EvaluationResultCard extends StatelessWidget {
     required this.onRetake,
     required this.onOpenResponseGuide,
     required this.onOpenChecklist,
+    this.onOpenActionPlan,
   });
 
   final RiskEvaluation evaluation;
@@ -427,6 +435,7 @@ class _EvaluationResultCard extends StatelessWidget {
   final VoidCallback onRetake;
   final VoidCallback onOpenResponseGuide;
   final VoidCallback onOpenChecklist;
+  final VoidCallback? onOpenActionPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -566,6 +575,17 @@ class _EvaluationResultCard extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 14),
+            if (onOpenActionPlan != null) ...[
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: onOpenActionPlan,
+                  icon: const Icon(Icons.playlist_add_check_rounded, size: 19),
+                  label: const Text('View Personalized Action Plan'),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
             Row(
               children: [
                 Expanded(
