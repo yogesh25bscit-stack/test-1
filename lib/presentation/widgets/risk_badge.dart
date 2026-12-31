@@ -9,6 +9,7 @@ class RiskBadge extends StatelessWidget {
     required this.label,
     required this.color,
     this.icon,
+    this.onDark = false,
   });
 
   factory RiskBadge.fromSeverity(BreachSeverity severity) {
@@ -17,7 +18,7 @@ class RiskBadge extends StatelessWidget {
         return RiskBadge(
           label: severity.label,
           color: AppColors.riskLow,
-          icon: Icons.info_outline,
+          icon: Icons.info_outline_rounded,
         );
       case BreachSeverity.medium:
         return RiskBadge(
@@ -40,7 +41,7 @@ class RiskBadge extends StatelessWidget {
     }
   }
 
-  factory RiskBadge.safe({String label = 'No Match'}) {
+  factory RiskBadge.safe({String label = 'Clean'}) {
     return RiskBadge(
       label: label,
       color: AppColors.riskSafe,
@@ -51,29 +52,35 @@ class RiskBadge extends StatelessWidget {
   final String label;
   final Color color;
   final IconData? icon;
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
+    final bgColor = onDark ? color.withAlpha(54) : color.withAlpha(24);
+    final borderColor = onDark ? color.withAlpha(140) : color.withAlpha(80);
+    final fgColor = onDark ? AppColors.white : color;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withAlpha(32),
+        color: bgColor,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withAlpha(90)),
+        border: Border.all(color: borderColor),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 14, color: color),
+            Icon(icon, size: 13.5, color: onDark ? color : fgColor),
             const SizedBox(width: 4),
           ],
           Text(
             label,
             style: TextStyle(
-              color: color,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+              color: fgColor,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
             ),
           ),
         ],

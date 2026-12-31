@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/responsive.dart';
 import 'presentation/controllers/breachly_controller.dart';
 import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
@@ -70,6 +72,7 @@ class _BreachlyShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final useRail = Responsive.useRail(context);
     final screens = [
       DashboardScreen(controller: controller),
       CheckScreen(controller: controller),
@@ -77,36 +80,102 @@ class _BreachlyShell extends StatelessWidget {
       GuideScreen(controller: controller),
     ];
 
+    final content = IndexedStack(
+      index: controller.selectedTab,
+      children: screens,
+    );
+
+    if (useRail) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: controller.selectedTab,
+              onDestinationSelected: controller.setTab,
+              labelType: NavigationRailLabelType.all,
+              leading: Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 20),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightBlue.withAlpha(42),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppColors.lightBlue.withAlpha(120),
+                    ),
+                  ),
+                  child: const Icon(
+                    Icons.shield_outlined,
+                    color: AppColors.lightBlue,
+                  ),
+                ),
+              ),
+              destinations: const [
+                NavigationRailDestination(
+                  icon: Icon(Icons.dashboard_outlined),
+                  selectedIcon: Icon(Icons.dashboard_rounded),
+                  label: Text('Home'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.radar_outlined),
+                  selectedIcon: Icon(Icons.radar_rounded),
+                  label: Text('Check'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.history_outlined),
+                  selectedIcon: Icon(Icons.history_rounded),
+                  label: Text('History'),
+                ),
+                NavigationRailDestination(
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: Text('Guide'),
+                ),
+              ],
+            ),
+            Expanded(child: content),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
-      body: IndexedStack(
-        index: controller.selectedTab,
-        children: screens,
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: controller.selectedTab,
-        onDestinationSelected: controller.setTab,
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.dashboard_outlined),
-            selectedIcon: Icon(Icons.dashboard_rounded),
-            label: 'Home',
+      body: content,
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.radar_outlined),
-            selectedIcon: Icon(Icons.radar_rounded),
-            label: 'Check',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history_rounded),
-            label: 'History',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Guide',
-          ),
-        ],
+        ),
+        child: NavigationBar(
+          selectedIndex: controller.selectedTab,
+          onDestinationSelected: controller.setTab,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.dashboard_outlined),
+              selectedIcon: Icon(Icons.dashboard_rounded),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.radar_outlined),
+              selectedIcon: Icon(Icons.radar_rounded),
+              label: 'Check',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.history_outlined),
+              selectedIcon: Icon(Icons.history_rounded),
+              label: 'History',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              selectedIcon: Icon(Icons.menu_book_rounded),
+              label: 'Guide',
+            ),
+          ],
+        ),
       ),
     );
   }
