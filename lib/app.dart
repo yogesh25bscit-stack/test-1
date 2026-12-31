@@ -6,6 +6,7 @@ import 'core/theme/app_theme.dart';
 import 'core/utils/responsive.dart';
 import 'presentation/controllers/breachly_controller.dart';
 import 'presentation/screens/awareness_screen.dart';
+import 'presentation/screens/breach_types_screen.dart';
 import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
@@ -80,6 +81,12 @@ class _BreachlyAppState extends State<BreachlyApp> {
                   },
                   onOpenGuide: () {
                     _controller.setTab(3);
+                    Navigator.of(context).pop();
+                  },
+                ),
+            AppRoutes.breachTypes: (context) => BreachTypesScreen(
+                  onOpenCheck: () {
+                    _controller.setTab(1);
                     Navigator.of(context).pop();
                   },
                 ),

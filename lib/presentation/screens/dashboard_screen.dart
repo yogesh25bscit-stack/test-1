@@ -375,6 +375,71 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
               ),
+              const SizedBox(height: 10),
+              Card(
+                color: isLight
+                    ? AppColors.lightBlueSoft
+                    : AppColors.darkSurfaceElevated,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.breachTypes),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: isLight
+                                ? AppColors.navy
+                                : AppColors.lightBlue.withAlpha(42),
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: Icon(
+                            Icons.category_outlined,
+                            color: isLight
+                                ? AppColors.white
+                                : AppColors.lightBlue,
+                            size: 22,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Types of Data Breaches',
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: isLight
+                                      ? AppColors.navy
+                                      : AppColors.white,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                'Password leaks, financial, identity theft & more',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: isLight
+                                      ? AppColors.navyMedium
+                                      : AppColors.lightBlueSoft,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          color: isLight ? AppColors.navy : AppColors.lightBlue,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 24),
             ],
 

@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/responsive.dart';
 import '../../data/models/awareness_topic.dart';
 import '../../data/services/awareness_content_service.dart';
+import '../../routes/app_routes.dart';
 import '../widgets/section_header.dart';
 
 class AwarenessScreen extends StatefulWidget {
@@ -185,7 +186,66 @@ class _AwarenessScreenState extends State<AwarenessScreen> {
               ),
             ),
 
-            const SizedBox(height: 18),
+            const SizedBox(height: 14),
+
+            // Quick Link to Types of Data Breaches
+            Card(
+              color: isLight
+                  ? AppColors.lightBlueSoft
+                  : AppColors.darkSurfaceElevated,
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.breachTypes),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: isLight
+                              ? AppColors.navy
+                              : AppColors.lightBlue.withAlpha(42),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.category_outlined,
+                          color: isLight
+                              ? AppColors.white
+                              : AppColors.lightBlue,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Explore Types of Data Breaches',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              'Password leaks, financial exposure, identity theft & more',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: isLight ? AppColors.navy : AppColors.lightBlue,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
 
             // Category Filter Chips
             SizedBox(

@@ -209,4 +209,30 @@ void main() {
     expect(find.text('Common Causes'), findsOneWidget);
     expect(find.text('Weak or reused passwords'), findsOneWidget);
   });
+
+  testWidgets('Types of Data Breaches opens, filters, and shows detail sheet',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Types of Data Breaches'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Types of Data Breaches'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Know the different kinds of breaches'),
+      findsOneWidget,
+    );
+    expect(find.text('Password Leaks'), findsOneWidget);
+
+    await tester.tap(find.text('Password Leaks'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What to do right away'), findsOneWidget);
+    expect(find.text('Check My Email Exposure'), findsOneWidget);
+  });
 }
