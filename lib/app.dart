@@ -9,6 +9,7 @@ import 'presentation/screens/check_screen.dart';
 import 'presentation/screens/dashboard_screen.dart';
 import 'presentation/screens/guide_screen.dart';
 import 'presentation/screens/history_screen.dart';
+import 'presentation/screens/onboarding_screen.dart';
 import 'presentation/screens/settings_screen.dart';
 import 'presentation/screens/splash_screen.dart';
 import 'routes/app_routes.dart';
@@ -57,7 +58,17 @@ class _BreachlyAppState extends State<BreachlyApp> {
           themeMode: _controller.themeMode,
           routes: {
             AppRoutes.splash: (_) => SplashScreen(
-                  nextPageBuilder: (_) =>
+                  nextPageBuilder: (_) => _controller.hasSeenOnboarding
+                      ? _BreachlyShell(controller: _controller)
+                      : OnboardingScreen(
+                          onFinished: _controller.completeOnboarding,
+                          destinationBuilder: (_) =>
+                              _BreachlyShell(controller: _controller),
+                        ),
+                ),
+            AppRoutes.onboarding: (_) => OnboardingScreen(
+                  onFinished: _controller.completeOnboarding,
+                  destinationBuilder: (_) =>
                       _BreachlyShell(controller: _controller),
                 ),
             AppRoutes.home: (_) => _BreachlyShell(controller: _controller),

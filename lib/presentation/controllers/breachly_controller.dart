@@ -35,6 +35,7 @@ class BreachlyController extends ChangeNotifier {
 
   ThemeMode _themeMode = ThemeMode.system;
   int _selectedTab = 0;
+  bool _hasSeenOnboarding = false;
   late final List<BreachRecord> _recentBreaches;
   late final List<SecurityTip> _tips;
   late List<CheckHistoryItem> _history;
@@ -45,6 +46,7 @@ class BreachlyController extends ChangeNotifier {
 
   ThemeMode get themeMode => _themeMode;
   int get selectedTab => _selectedTab;
+  bool get hasSeenOnboarding => _hasSeenOnboarding;
   List<BreachRecord> get recentBreaches => List.unmodifiable(_recentBreaches);
   List<SecurityTip> get tips => List.unmodifiable(_tips);
   List<CheckHistoryItem> get history => List.unmodifiable(_history);
@@ -83,6 +85,17 @@ class BreachlyController extends ChangeNotifier {
   void setThemeMode(ThemeMode mode) {
     if (_themeMode == mode) return;
     _themeMode = mode;
+    notifyListeners();
+  }
+
+  void completeOnboarding() {
+    if (_hasSeenOnboarding) return;
+    _hasSeenOnboarding = true;
+    notifyListeners();
+  }
+
+  void resetOnboarding() {
+    _hasSeenOnboarding = false;
     notifyListeners();
   }
 

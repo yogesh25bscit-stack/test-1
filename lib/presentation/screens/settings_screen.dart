@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import '../../routes/app_routes.dart';
 import '../controllers/breachly_controller.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -153,6 +154,28 @@ class SettingsScreen extends StatelessWidget {
                           AppConstants.packageId,
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
+                      ),
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: _SettingsIcon(
+                          icon: Icons.auto_awesome_outlined,
+                          isLight: isLight,
+                        ),
+                        title: const Text(
+                          'Replay onboarding tour',
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: const Text(
+                          'View the BREACHLY introduction screens again.',
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          controller.resetOnboarding();
+                          Navigator.of(context).pushNamedAndRemoveUntil(
+                            AppRoutes.onboarding,
+                            (route) => false,
+                          );
+                        },
                       ),
                     ],
                   ),

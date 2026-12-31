@@ -1,5 +1,6 @@
 import 'package:breachly/app.dart';
 import 'package:breachly/core/constants/app_constants.dart';
+import 'package:breachly/presentation/screens/onboarding_screen.dart';
 import 'package:breachly/presentation/screens/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 Future<void> _pumpPastSplash(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 2500));
   await tester.pumpAndSettle();
+}
+
+Future<void> _enterDashboard(WidgetTester tester) async {
+  await _pumpPastSplash(tester);
+  if (find.byType(OnboardingScreen).evaluate().isNotEmpty) {
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+  }
 }
 
 void main() {
@@ -21,10 +30,10 @@ void main() {
 
     await _pumpPastSplash(tester);
     expect(find.byType(SplashScreen), findsNothing);
-    expect(find.text('Security Readiness'), findsOneWidget);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
   });
 
-  testWidgets('Tapping splash screen skips smoothly to dashboard',
+  testWidgets('Tapping splash screen skips smoothly to onboarding',
       (tester) async {
     await tester.pumpWidget(const BreachlyApp());
     await tester.pump(const Duration(milliseconds: 300));
@@ -33,6 +42,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SplashScreen), findsNothing);
+    expect(find.byType(OnboardingScreen), findsOneWidget);
+  });
+
+  testWidgets('Onboarding Next advances slides and Get Started opens dashboard',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _pumpPastSplash(tester);
+
+    expect(find.text('WELCOME TO BREACHLY'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('BREACH LOOKUP'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('PRIVACY FIRST'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('DEFENSE GUIDE'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(find.text('Security Readiness'), findsOneWidget);
+  });
+
+  testWidgets('Onboarding Skip navigates straight to dashboard',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _pumpPastSplash(tester);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(OnboardingScreen), findsNothing);
     expect(find.text('Security Readiness'), findsOneWidget);
   });
 
@@ -43,7 +93,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const BreachlyApp());
-    await _pumpPastSplash(tester);
+    await _enterDashboard(tester);
 
     expect(find.text('BREACHLY'), findsOneWidget);
     expect(find.text('Security Readiness'), findsOneWidget);
@@ -59,7 +109,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const BreachlyApp());
-    await _pumpPastSplash(tester);
+    await _enterDashboard(tester);
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
@@ -68,7 +118,7 @@ void main() {
   testWidgets('Check tab displays lookup and password strength checker',
       (tester) async {
     await tester.pumpWidget(const BreachlyApp());
-    await _pumpPastSplash(tester);
+    await _enterDashboard(tester);
 
     await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
@@ -81,7 +131,7 @@ void main() {
   testWidgets('Tapping demo chip runs breach check and displays match',
       (tester) async {
     await tester.pumpWidget(const BreachlyApp());
-    await _pumpPastSplash(tester);
+    await _enterDashboard(tester);
 
     await tester.tap(find.text('Check'));
     await tester.pumpAndSettle();
