@@ -260,4 +260,26 @@ void main() {
     expect(find.text('Right to Access Your Information'), findsOneWidget);
     expect(find.text('Right to Correction & Erasure'), findsOneWidget);
   });
+
+  testWidgets('Response Guide opens from dashboard and tracks progress',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Response Guide'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Response Guide'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Data exposed? Follow these steps'), findsOneWidget);
+    expect(find.text('0%'), findsOneWidget);
+
+    await tester.tap(find.text('Mark step done').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('13%'), findsOneWidget);
+  });
 }

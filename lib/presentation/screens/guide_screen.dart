@@ -204,6 +204,57 @@ class GuideScreen extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 10),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: () =>
+                    Navigator.of(context).pushNamed(AppRoutes.responseGuide),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: AppColors.riskHigh.withAlpha(24),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(
+                          Icons.health_and_safety_outlined,
+                          color: AppColors.riskHigh,
+                          size: 20,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Incident Response Guide',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            Text(
+                              'Step-by-step plan when your data is exposed',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        color: isLight
+                            ? AppColors.lightBlueDeep
+                            : AppColors.lightBlue,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             const SizedBox(height: 20),
             const SectionHeader(
               title: 'Action Checklist',

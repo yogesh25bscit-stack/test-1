@@ -5,5 +5,6 @@ abstract final class AppRoutes {
   static const String awareness = '/awareness';
   static const String breachTypes = '/breach-types';
   static const String legalAwareness = '/legal-awareness';
+  static const String responseGuide = '/response-guide';
   static const String settings = '/settings';
 }
