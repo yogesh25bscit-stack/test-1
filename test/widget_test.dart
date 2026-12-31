@@ -282,4 +282,25 @@ void main() {
 
     expect(find.text('13%'), findsOneWidget);
   });
+
+  testWidgets('Response Checklist opens and tracks custom tasks',
+      (tester) async {
+    await tester.pumpWidget(const BreachlyApp());
+    await _enterDashboard(tester);
+
+    await tester.scrollUntilVisible(
+      find.text('Response Checklist'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Response Checklist'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('SAVED LOCALLY'), findsOneWidget);
+    expect(find.text('0%'), findsOneWidget);
+
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pumpAndSettle();
+    expect(find.text('13%'), findsOneWidget);
+  });
 }

@@ -5,6 +5,7 @@ import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/responsive.dart';
 import 'presentation/controllers/breachly_controller.dart';
+import 'presentation/controllers/checklist_controller.dart';
 import 'presentation/screens/awareness_screen.dart';
 import 'presentation/screens/breach_types_screen.dart';
 import 'presentation/screens/check_screen.dart';
@@ -13,6 +14,7 @@ import 'presentation/screens/guide_screen.dart';
 import 'presentation/screens/history_screen.dart';
 import 'presentation/screens/legal_awareness_screen.dart';
 import 'presentation/screens/onboarding_screen.dart';
+import 'presentation/screens/response_checklist_screen.dart';
 import 'presentation/screens/response_guide_screen.dart';
 import 'presentation/screens/settings_screen.dart';
 import 'presentation/screens/splash_screen.dart';
@@ -32,6 +34,7 @@ class BreachlyApp extends StatefulWidget {
 
 class _BreachlyAppState extends State<BreachlyApp> {
   late final BreachlyController _controller;
+  late final ChecklistController _checklistController;
   late final bool _ownsController;
 
   @override
@@ -39,10 +42,12 @@ class _BreachlyAppState extends State<BreachlyApp> {
     super.initState();
     _ownsController = widget.controller == null;
     _controller = widget.controller ?? BreachlyController();
+    _checklistController = ChecklistController();
   }
 
   @override
   void dispose() {
+    _checklistController.dispose();
     if (_ownsController) {
       _controller.dispose();
     }
@@ -98,6 +103,9 @@ class _BreachlyAppState extends State<BreachlyApp> {
                     _controller.setTab(1);
                     Navigator.of(context).pop();
                   },
+                ),
+            AppRoutes.responseChecklist: (_) => ResponseChecklistScreen(
+                  controller: _checklistController,
                 ),
             AppRoutes.settings: (_) => SettingsScreen(controller: _controller),
           },
